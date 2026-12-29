@@ -31,7 +31,7 @@ Change these at any time in `/config`, or in `/plugin` under Installed:
 | Use GitHub Copilot | on, off | on |
 | Use Antigravity | on, off | on |
 | Use local model (Ollama) | on, off | on |
-| What workers may do | `edit`, `read-only` | `edit` |
+| Let workers change files | on, off | on |
 | Ask before sending work | on, off | on |
 
 Run `/reload-plugins` or start a new session to use a change. The settings are instructions to Claude. To be certain that a worker cannot run, sign out of it or uninstall it.

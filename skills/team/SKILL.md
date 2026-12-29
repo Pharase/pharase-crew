@@ -15,11 +15,11 @@ You are the lead: plan the work, write each brief, review every result, and do d
 | GitHub Copilot | ${user_config.use_copilot} |
 | Antigravity | ${user_config.use_antigravity} |
 | Local model | ${user_config.use_local} |
-| What workers may do | ${user_config.worker_access} |
+| Workers may change files | ${user_config.workers_can_edit} |
 | Ask before sending work | ${user_config.ask_first} |
 
 - A worker set to `false` is off. Never run it, even if it is installed. Only the user changes a setting, in `/config` or `/plugin`.
-- If workers are `read-only`, use only the read-only commands below.
+- If "Workers may change files" is `false`, use only the read-only commands below.
 - If "Ask before sending work" is `true`, tell the user which worker gets which part and which files, and wait for a yes before the first job of a task. The local model needs no question.
 
 ## Who does what

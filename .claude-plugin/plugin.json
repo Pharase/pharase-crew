@@ -1,7 +1,7 @@
 {
   "name": "pharase-crew",
   "displayName": "Pharase Crew",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Claude leads a team: it splits a task, briefs the coding agents you already have (Codex, GitHub Copilot, Antigravity, a local Ollama model), then reviews everything they return.",
   "author": {
     "name": "Pharase"
@@ -35,12 +35,11 @@
       "description": "Summaries and short questions. Stays on this computer.",
       "default": true
     },
-    "worker_access": {
-      "type": "string",
-      "title": "What workers may do",
-      "description": "edit: change files in the project. read-only: review and answer only.",
-      "options": ["edit", "read-only"],
-      "default": "edit"
+    "workers_can_edit": {
+      "type": "boolean",
+      "title": "Let workers change files",
+      "description": "On: workers may change files in the project. Off: they only review and answer.",
+      "default": true
     },
     "ask_first": {
       "type": "boolean",
