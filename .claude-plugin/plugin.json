@@ -1,0 +1,52 @@
+{
+  "name": "pharase-crew",
+  "displayName": "Pharase Crew",
+  "version": "1.0.1",
+  "description": "Claude leads a team: it splits a task, briefs the coding agents you already have (Codex, GitHub Copilot, Antigravity, a local Ollama model), then reviews everything they return.",
+  "author": {
+    "name": "Pharase"
+  },
+  "homepage": "https://github.com/Pharase/pharase-crew",
+  "repository": "https://github.com/Pharase/pharase-crew",
+  "license": "MIT",
+  "keywords": ["agents", "delegation", "codex", "copilot", "antigravity", "ollama", "team"],
+  "userConfig": {
+    "use_codex": {
+      "type": "boolean",
+      "title": "Use Codex",
+      "description": "OpenAI. Writes and reviews code.",
+      "default": true
+    },
+    "use_copilot": {
+      "type": "boolean",
+      "title": "Use GitHub Copilot",
+      "description": "GitHub. Writes and reviews code.",
+      "default": true
+    },
+    "use_antigravity": {
+      "type": "boolean",
+      "title": "Use Antigravity",
+      "description": "Google. Small code, tests and second opinions.",
+      "default": true
+    },
+    "use_local": {
+      "type": "boolean",
+      "title": "Use local model (Ollama)",
+      "description": "Summaries and short questions. Stays on this computer.",
+      "default": true
+    },
+    "worker_access": {
+      "type": "string",
+      "title": "What workers may do",
+      "description": "edit: change files in the project. read-only: review and answer only.",
+      "options": ["edit", "read-only"],
+      "default": "edit"
+    },
+    "ask_first": {
+      "type": "boolean",
+      "title": "Ask before sending work",
+      "description": "Claude asks you before it sends a brief or files to another company's agent.",
+      "default": true
+    }
+  }
+}
