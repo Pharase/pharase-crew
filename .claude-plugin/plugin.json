@@ -1,50 +1,46 @@
 {
   "name": "pharase-crew",
   "displayName": "Pharase Crew",
-  "version": "1.0.2",
-  "description": "Claude leads a team: it splits a task, briefs the coding agents you already have (Codex, GitHub Copilot, Antigravity, a local Ollama model), then reviews everything they return.",
+  "version": "1.1.0",
+  "description": "Claude leads a team: it briefs the coding agents you already have (Codex, GitHub Copilot, Antigravity, a local Ollama model), read-only and with your approval, then reviews their answers and makes the changes itself.",
   "author": {
     "name": "Pharase"
   },
   "homepage": "https://github.com/Pharase/pharase-crew",
   "repository": "https://github.com/Pharase/pharase-crew",
   "license": "MIT",
-  "keywords": ["agents", "delegation", "codex", "copilot", "antigravity", "ollama", "team"],
+  "keywords": [
+    "agents",
+    "delegation",
+    "codex",
+    "copilot",
+    "antigravity",
+    "ollama",
+    "team"
+  ],
   "userConfig": {
     "use_codex": {
       "type": "boolean",
       "title": "Use Codex",
-      "description": "OpenAI. Writes and reviews code.",
+      "description": "OpenAI. Reviews code and proposes changes.",
       "default": true
     },
     "use_copilot": {
       "type": "boolean",
       "title": "Use GitHub Copilot",
-      "description": "GitHub. Writes and reviews code.",
+      "description": "GitHub. Reviews code and proposes changes.",
       "default": true
     },
     "use_antigravity": {
       "type": "boolean",
       "title": "Use Antigravity",
-      "description": "Google. Small code, tests and second opinions.",
+      "description": "Google. Second opinions and small proposals.",
       "default": true
     },
     "use_local": {
       "type": "boolean",
       "title": "Use local model (Ollama)",
       "description": "Summaries and short questions. Stays on this computer.",
-      "default": true
-    },
-    "workers_can_edit": {
-      "type": "boolean",
-      "title": "Let workers change files",
-      "description": "On: workers may change files in the project. Off: they only review and answer.",
-      "default": true
-    },
-    "ask_first": {
-      "type": "boolean",
-      "title": "Ask before sending work",
-      "description": "Claude asks you before it sends a brief or files to another company's agent.",
       "default": true
     }
   }
