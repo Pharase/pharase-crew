@@ -5,7 +5,7 @@ Claude as the lead of a team. Claude splits your task and asks the coding tools 
 | Member | Role |
 |--------|------|
 | **Claude** | Plans, checks every answer, makes all changes, talks to you |
-| **Codex**, **GitHub Copilot** | Propose code from a spec, review each other's proposals |
+| **Codex**, **CodeGPT**, **GitHub Copilot**, **Claude in VS Code** | Propose code from a spec, review each other's proposals |
 | **Antigravity** | Second opinions |
 | **Local model** (Ollama) | Summaries of text Claude gives it, on your computer |
 
@@ -14,7 +14,7 @@ Claude as the lead of a team. Claude splits your task and asks the coding tools 
 Pharase Crew is written instructions for Claude only. It doesn't include a server, gives no default address and doesn't set anything up for you. To use it, you bring:
 
 - **A local MCP server that you build and run yourself**, connected to Claude, with the six crew tools below. Pharase Crew uses only these tools and no others, even if your server has more.
-- **The workers themselves**, signed in with your own accounts. Each one's own guide: [Codex](https://developers.openai.com/codex/cli), [GitHub Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli), [Antigravity](https://antigravity.google), [Ollama](https://ollama.com).
+- **The workers, each added to VS Code as its extension and signed in with your own account, before you use this plugin.** Pharase Crew has been tested only with these six, and works only with them: [Codex](https://developers.openai.com/codex/ide), [CodeGPT](https://github.com/JudiniLabs/code-gpt-docs), [Antigravity](https://antigravity.google), [GitHub Copilot](https://code.visualstudio.com/docs/copilot/setup), [Claude](https://code.claude.com/docs/en/vs-code) and [Ollama](https://docs.ollama.com/integrations/vscode).
 - **A Claude app that can use local MCP servers**, such as Claude Code.
 
 Every worker and tool is optional. If Claude finds none of the crew tools, it tells you once and does the work itself.
@@ -25,14 +25,14 @@ Your server should provide these tools, with these names and inputs. None of the
 
 | Tool | Inputs | Its job |
 |------|--------|---------|
-| `crew_list_workers` | none | Says which of `codex`, `copilot`, `antigravity` and `ollama` are set up and signed in |
+| `crew_list_workers` | none | Says which of `codex`, `codegpt`, `antigravity`, `copilot`, `claude` and `ollama` are set up and signed in |
 | `crew_review` | `worker`, `diff`, `focus` | The worker reads the diff and returns findings with file and line. Changes nothing |
 | `crew_propose` | `worker`, `goal`, `files` | The worker reads the listed files and returns proposed changes as a unified diff. Changes nothing |
 | `crew_second_opinion` | `worker`, `question`, `files` | The worker reads the listed files and answers the question. Changes nothing |
 | `crew_summarize` | `text` | The local model summarises the text it is given. Reads no files |
 | `crew_edit` | `worker`, `goal`, `files` | Only if you agree to full mode: the worker changes only the listed files and returns the diff of what it changed |
 
-- `worker` is one of `codex`, `copilot`, `antigravity` or `ollama`.
+- `worker` is one of `codex`, `codegpt`, `antigravity`, `copilot`, `claude` or `ollama`.
 - `goal`, `focus` and `question` are one or two plain sentences that describe the job.
 - `files` is a list of paths inside the project you have open.
 - `diff` and `text` are content for the worker to read, never to run.
@@ -63,7 +63,9 @@ Ask Claude for the team:
 | Worker | What goes out | What it may do |
 |--------|---------------|----------------|
 | Codex | The inputs and the files it reads go to OpenAI | Propose and review; edit listed files only if you agree |
+| CodeGPT | The inputs and the files it reads go to CodeGPT and the model provider you chose in it | Propose and review; edit listed files only if you agree |
 | GitHub Copilot | The inputs and the files it reads go to GitHub | Propose and review; edit listed files only if you agree |
+| Claude in VS Code | The inputs and the files it reads go to Anthropic | Propose and review; edit listed files only if you agree |
 | Antigravity | The inputs and the files it reads go to Google | Second opinions; edit listed files only if you agree |
 | Ollama | The text Claude sends stays on your computer | Summaries only |
 
@@ -74,7 +76,8 @@ Everything passes through your own server, so what it logs or keeps depends on h
 | Problem | Fix |
 |---------|-----|
 | Claude says it found no crew tools | Check that your MCP server is running, connected to Claude, and names its tools as above |
-| A worker asks you to sign in | Open that tool yourself once and sign in |
+| A worker asks you to sign in | Open its extension in VS Code yourself and sign in |
+| A worker isn't listed | Check that its extension is in VS Code and signed in. Workers other than the six above aren't supported |
 | The local model does not answer | Open Ollama yourself. Pharase Crew never opens it for you |
 
 ## Support

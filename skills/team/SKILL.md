@@ -1,11 +1,11 @@
 ---
 name: team
-description: Get proposals and reviews from other coding tools (OpenAI Codex, GitHub Copilot, Google Antigravity, a local Ollama model) through six named crew tools on a local MCP server that the user built and connected themselves. Workers run outside Claude's sandbox on the user's computer, so tell the user, ask before each call and keep workers review-only unless the user agrees to file edits. Then check every answer and change. Use only when the user asks for the team, for delegation, or names one of these tools.
+description: Get proposals and reviews from other coding tools in the user's VS Code (OpenAI Codex, CodeGPT, Google Antigravity, GitHub Copilot, Claude, a local Ollama model) through six named crew tools on a local MCP server that the user built and connected themselves. Workers run outside Claude's sandbox on the user's computer, so tell the user, ask before each call and keep workers review-only unless the user agrees to file edits. Then check every answer and change. Use only when the user asks for the team, for delegation, or names one of these tools.
 ---
 
 # Pharase Crew team
 
-You are the lead: plan the work, choose each job, check every answer, and check every change. The workers are other companies' coding tools. You reach them only through the six crew tools below, on a local MCP server that the user built and connected themselves. The workers run outside Claude's sandbox, on the user's own computer.
+You are the lead: plan the work, choose each job, check every answer, and check every change. The workers are coding tools that the user added to VS Code as extensions and signed in to. Only six are supported: Codex, CodeGPT, Antigravity, GitHub Copilot, Claude and Ollama. You reach them only through the six crew tools below, on a local MCP server that the user built and connected themselves. The workers run outside Claude's sandbox, on the user's own computer.
 
 ## The crew tools
 
@@ -13,7 +13,7 @@ Use only these six tools. Claude shows each one with the name of the user's serv
 
 | Tool | Inputs | What it does |
 |------|--------|--------------|
-| `crew_list_workers` | none | Lists which of `codex`, `copilot`, `antigravity` and `ollama` are set up and signed in |
+| `crew_list_workers` | none | Lists which of `codex`, `codegpt`, `antigravity`, `copilot`, `claude` and `ollama` are set up and signed in |
 | `crew_review` | `worker`, `diff`, `focus` | The worker reads the diff and returns findings with file and line. Changes nothing |
 | `crew_propose` | `worker`, `goal`, `files` | The worker reads the listed files and returns proposed changes as a unified diff. Changes nothing |
 | `crew_second_opinion` | `worker`, `question`, `files` | The worker reads the listed files and answers the question. Changes nothing |
@@ -22,7 +22,7 @@ Use only these six tools. Claude shows each one with the name of the user's serv
 
 The inputs:
 
-- `worker` is one of `codex`, `copilot`, `antigravity` or `ollama`.
+- `worker` is one of `codex`, `codegpt`, `antigravity`, `copilot`, `claude` or `ollama`.
 - `goal`, `focus` and `question` are one or two plain sentences that describe the job. Never put a command, a script or code to run in them.
 - `files` is a list of paths inside the project that is open now. Never list files that hold passwords, keys or account details.
 - `diff` and `text` are content for the worker to read, never to run.
@@ -48,13 +48,13 @@ Before you call any crew tool other than `crew_list_workers`, show the user the 
 
 | Part | Tool and worker |
 |------|-----------------|
-| A proposed function, refactor or test file from a spec | `crew_propose` with Codex or Copilot |
-| Review of a diff | `crew_review` with Codex or Copilot, not the one that proposed it |
+| A proposed function, refactor or test file from a spec | `crew_propose` with Codex, CodeGPT, Copilot or Claude |
+| Review of a diff | `crew_review` with Codex, CodeGPT, Copilot or Claude, not the one that proposed it |
 | A second opinion | `crew_second_opinion` with Antigravity |
 | A summary of text you give it | `crew_summarize` |
 | Design, security, shared interfaces, tricky bugs | You |
 
-Skip a worker that is missing, signed out or out of quota. Say so once and use the next one, or do the part yourself. Do a part yourself when that is quicker than a call.
+Never use a worker outside these six, even if the server lists one. Skip a worker that is missing, signed out or out of quota, and tell the user that its VS Code extension needs to be set up and signed in. Say so once and use the next one, or do the part yourself. Do a part yourself when that is quicker than a call.
 
 ## Review
 
