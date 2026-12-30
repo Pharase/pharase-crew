@@ -1,8 +1,8 @@
 {
   "name": "pharase-crew",
   "displayName": "Pharase Crew",
-  "version": "1.6.0",
-  "description": "Claude leads a team: with your approval each time, it works with the coding tools in your VS Code (Codex, CodeGPT, Antigravity, GitHub Copilot, Claude, a local Ollama model) through six named crew tools on a local MCP server you build yourself. They run outside Claude's sandbox on your computer and stay review-only unless you agree to file edits. Claude checks every answer and change.",
+  "version": "2.0.0",
+  "description": "Claude leads a team: with your approval each time, it works with the coding tools in your VS Code (Codex, CodeGPT, Antigravity, GitHub Copilot, Claude, a local Ollama model) through six fixed crew tools on a local MCP server you build yourself. Each tool does one read-only job on files you approve, such as reviewing changes or finding bugs. Claude checks every answer and makes every change itself.",
   "author": {
     "name": "Pharase"
   },
