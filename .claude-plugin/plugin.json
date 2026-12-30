@@ -1,23 +1,35 @@
 {
   "name": "pharase-crew",
   "displayName": "Pharase Crew",
-  "version": "2.0.0",
-  "description": "Claude leads a team: with your approval each time, it works with the coding tools in your VS Code (Codex, CodeGPT, Antigravity, GitHub Copilot, Claude, a local Ollama model) through six fixed crew tools on a local MCP server you build yourself. Each tool does one read-only job on files you approve, such as reviewing changes or finding bugs. Claude checks every answer and makes every change itself.",
+  "version": "3.0.0",
+  "description": "Claude leads a team: it plans the task and, with your approval, hands parts to the coding agents on your computer (Codex, GitHub Copilot, Antigravity, CodeGPT, a second Claude account, a local Ollama model) through a bundled local server, then reviews their work and runs the tests itself.",
   "author": {
     "name": "Pharase"
   },
   "homepage": "https://github.com/Pharase/pharase-crew",
   "repository": "https://github.com/Pharase/pharase-crew",
   "license": "MIT",
-  "keywords": [
-    "delegation",
-    "code-review",
-    "codex",
-    "copilot",
-    "codegpt",
-    "vscode",
-    "antigravity",
-    "ollama",
-    "team"
-  ]
+  "keywords": ["delegation", "code-review", "codex", "copilot", "antigravity", "codegpt", "ollama", "team"],
+  "mcpServers": {
+    "crew": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/mcp.mjs"],
+      "env": {
+        "PHARASE_CREW_USE_CODEX": "${user_config.use_codex}",
+        "PHARASE_CREW_USE_COPILOT": "${user_config.use_copilot}",
+        "PHARASE_CREW_USE_ANTIGRAVITY": "${user_config.use_antigravity}",
+        "PHARASE_CREW_USE_CODEGPT": "${user_config.use_codegpt}",
+        "PHARASE_CREW_USE_CLAUDE_B": "${user_config.use_claude_b}",
+        "PHARASE_CREW_USE_OLLAMA": "${user_config.use_ollama}"
+      }
+    }
+  },
+  "userConfig": {
+    "use_codex": { "type": "boolean", "title": "Use Codex", "description": "OpenAI. Writes and reviews code.", "default": true },
+    "use_copilot": { "type": "boolean", "title": "Use GitHub Copilot", "description": "GitHub. Writes and reviews code.", "default": true },
+    "use_antigravity": { "type": "boolean", "title": "Use Antigravity", "description": "Google. Small code, tests and second opinions.", "default": true },
+    "use_codegpt": { "type": "boolean", "title": "Use CodeGPT", "description": "Short read-only questions. Needs VS Code open.", "default": true },
+    "use_claude_b": { "type": "boolean", "title": "Use a second Claude account", "description": "Long jobs, on another Claude account you own.", "default": true },
+    "use_ollama": { "type": "boolean", "title": "Use the local model (Ollama)", "description": "Summaries and small jobs. Free, stays on this computer.", "default": true }
+  }
 }

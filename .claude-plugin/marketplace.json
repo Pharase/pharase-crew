@@ -1,0 +1,13 @@
+{
+  "name": "pharase-crew",
+  "description": "Pharase Crew: Claude as the lead of a team of coding agents.",
+  "owner": { "name": "Pharase" },
+  "plugins": [
+    {
+      "name": "pharase-crew",
+      "displayName": "Pharase Crew",
+      "source": "./",
+      "description": "Claude plans the task, hands parts to Codex, Copilot, Antigravity, CodeGPT, a second Claude account and a local Ollama model, and reviews the results."
+    }
+  ]
+}

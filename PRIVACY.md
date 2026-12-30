@@ -1,20 +1,20 @@
 # Privacy
 
-Pharase Crew is a set of written instructions for Claude. It has no server, no analytics and no tracking, and its author receives nothing.
+Pharase Crew has no server of its own on the internet, no analytics and no tracking, and its author receives nothing.
 
-When you use the team and say yes, Claude calls one of the crew tools named in the README. The project files you approved for that call go through the local MCP server that you set up yourself, and then through that worker, signed in with your account, to:
+The plugin includes a small local server that runs on your computer. When you approve a plan, it starts the worker programs you have, signed in with your own accounts. The task text Claude writes, and the project files that worker reads, go to that worker's company:
 
 | Worker | Company | Policy |
 |--------|---------|--------|
 | Codex | OpenAI | https://openai.com/policies/privacy-policy |
-| CodeGPT | CodeGPT, and the model provider you choose in it | Their own policies |
 | GitHub Copilot | GitHub | https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement |
 | Antigravity | Google | https://policies.google.com/privacy |
-| Claude in VS Code | Anthropic | https://www.anthropic.com/legal |
-| Local model | None. It stays on your computer, unless you choose an Ollama cloud model | https://ollama.com/privacy |
+| CodeGPT | CodeGPT, and the model provider you choose in it | Their own policies |
+| Second Claude account | Anthropic | https://www.anthropic.com/legal |
+| Local model (Ollama) | None. It stays on your computer, unless `OLLAMA_URL` or an Ollama cloud model points elsewhere | https://ollama.com/privacy |
 
-Those companies decide how long they keep it. Claude asks you every time before it calls one of them. What your own MCP server keeps is up to how you built it.
+Those companies decide how long they keep it. A worker may read other files in the project than the ones Claude names, within its own read-only or edit mode.
 
-The plugin itself keeps nothing.
+The local server refuses to point a worker at files that look like keys or passwords, such as `.env` or `*.pem`, and it never logs or sends account details. It keeps only quota notes on your computer: the second Claude account's last known limits and a count of CodeGPT jobs, in the plugin's data folder.
 
 Questions: https://github.com/Pharase/pharase-crew/issues
