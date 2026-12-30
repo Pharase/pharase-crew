@@ -2,7 +2,7 @@
 
 Pharase Crew is a set of written instructions for Claude. It has no server, no analytics and no tracking, and its author receives nothing.
 
-When you use the team and say yes, Claude gives a brief to the worker you chose. The brief, and the project files that worker reads, go through that worker's own program, signed in with your account, to:
+When you use the team and say yes, Claude gives a brief to the worker you chose. The brief, and the project files that worker reads, go through the local MCP server that you set up yourself, and then through that worker, signed in with your account, to:
 
 | Worker | Company | Policy |
 |--------|---------|--------|
@@ -11,8 +11,8 @@ When you use the team and say yes, Claude gives a brief to the worker you chose.
 | Antigravity | Google | https://policies.google.com/privacy |
 | Local model | None. It stays on your computer, unless you choose an Ollama cloud model | https://ollama.com/privacy |
 
-Those companies decide how long they keep it. Claude asks you every time before it runs one of them.
+Those companies decide how long they keep it. Claude asks you every time before it calls one of them. What your own MCP server keeps is up to how you built it.
 
-On your computer, Claude writes briefs to a temporary folder. The plugin keeps nothing else.
+The plugin itself keeps nothing.
 
 Questions: https://github.com/Pharase/pharase-crew/issues

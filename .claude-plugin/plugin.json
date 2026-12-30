@@ -1,8 +1,8 @@
 {
   "name": "pharase-crew",
   "displayName": "Pharase Crew",
-  "version": "1.2.0",
-  "description": "Claude leads a team: with your approval each time, it asks the coding tools you already have (Codex, GitHub Copilot, Antigravity, a local Ollama model) for read-only proposals and reviews, then checks their answers and makes the changes itself.",
+  "version": "1.3.0",
+  "description": "Claude leads a team: with your approval each time, it asks your coding tools (Codex, GitHub Copilot, Antigravity, a local Ollama model) for read-only proposals and reviews through a local MCP server you build yourself, then checks their answers and makes the changes itself.",
   "author": {
     "name": "Pharase"
   },
