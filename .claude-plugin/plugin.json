@@ -1,8 +1,8 @@
 {
   "name": "pharase-crew",
   "displayName": "Pharase Crew",
-  "version": "1.4.0",
-  "description": "Claude leads a team: with your approval each time, it works with your coding tools (Codex, GitHub Copilot, Antigravity, a local Ollama model) through a local MCP server you build yourself. They run outside Claude's sandbox on your computer and stay review-only unless you agree to more. Claude checks every answer and change.",
+  "version": "1.5.0",
+  "description": "Claude leads a team: with your approval each time, it works with your coding tools (Codex, GitHub Copilot, Antigravity, a local Ollama model) through six named crew tools on a local MCP server you build yourself. They run outside Claude's sandbox on your computer and stay review-only unless you agree to file edits. Claude checks every answer and change.",
   "author": {
     "name": "Pharase"
   },

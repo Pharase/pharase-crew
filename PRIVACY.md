@@ -2,7 +2,7 @@
 
 Pharase Crew is a set of written instructions for Claude. It has no server, no analytics and no tracking, and its author receives nothing.
 
-When you use the team and say yes, Claude gives a brief to the worker you chose. The brief, and the project files that worker reads, go through the local MCP server that you set up yourself, and then through that worker, signed in with your account, to:
+When you use the team and say yes, Claude calls one of the crew tools named in the README. Its inputs, and the project files that worker reads, go through the local MCP server that you set up yourself, and then through that worker, signed in with your account, to:
 
 | Worker | Company | Policy |
 |--------|---------|--------|
