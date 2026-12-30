@@ -1,26 +1,19 @@
 ---
 name: team
-description: Get proposals and reviews from other coding agents the user has installed (OpenAI Codex, GitHub Copilot, Google Antigravity) or from a local Ollama model, read-only and with the user's approval, then check the answers and make the changes yourself. Use only when the user asks for the team, for delegation, or names one of these agents.
+description: Get proposals and reviews from other coding tools the user has set up (OpenAI Codex, GitHub Copilot, Google Antigravity) or from a local Ollama model, read-only and with the user's approval, then check the answers and make the changes yourself. Use only when the user asks for the team, for delegation, or names one of these tools.
 ---
 
 # Pharase Crew team
 
-You are the lead: plan the work, write each brief, check every answer, and make every change yourself. The workers are other companies' command-line agents that the user installed and signed in to. They read the project and answer. They do not change files.
+You are the lead: plan the work, write each brief, check every answer, and make every change yourself. The workers are other companies' coding tools that the user set up and signed in to. They read the project and answer. They do not change files.
 
-## The user's settings
+## Which workers to use
 
-| Setting | Value now |
-|---------|-----------|
-| Codex | ${user_config.use_codex} |
-| GitHub Copilot | ${user_config.use_copilot} |
-| Antigravity | ${user_config.use_antigravity} |
-| Local model | ${user_config.use_local} |
-
-A worker set to `false` is off. Never run it, even if it is installed. Only the user changes a setting, in `/config` or `/plugin`.
+The first time the user asks for the team in a session, ask which of Codex, GitHub Copilot, Antigravity and the local model they want, unless they already named them. Use only the ones they choose. A worker they leave out is off for the session, even if it is installed.
 
 ## Ask first, every time
 
-Before you run any worker, show the user the worker, the job, the files it will read and the exact command. Then stop and wait for a yes. One question may list several commands; the yes covers only those commands. Do this even if Claude Code would not ask by itself. Never suggest or add a permission rule that lets a worker run without a question.
+Before you run any worker, show the user the worker, the job, the files it will read and the exact command. Then stop and wait for a yes. One question may list several commands; the yes covers only those commands. Do this even if Claude Code would not ask by itself. Never set anything up so that a worker runs without asking the user.
 
 ## Who does what
 

@@ -13,6 +13,6 @@ When you use the team and say yes, Claude gives a brief to the worker you chose.
 
 Those companies decide how long they keep it. Claude asks you every time before it runs one of them.
 
-On your computer, Claude Code stores your settings, and Claude writes briefs to a temporary folder. Uninstalling the plugin removes the settings.
+On your computer, Claude writes briefs to a temporary folder. The plugin keeps nothing else.
 
 Questions: https://github.com/Pharase/pharase-crew/issues

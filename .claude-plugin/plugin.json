@@ -1,8 +1,8 @@
 {
   "name": "pharase-crew",
   "displayName": "Pharase Crew",
-  "version": "1.1.0",
-  "description": "Claude leads a team: it briefs the coding agents you already have (Codex, GitHub Copilot, Antigravity, a local Ollama model), read-only and with your approval, then reviews their answers and makes the changes itself.",
+  "version": "1.2.0",
+  "description": "Claude leads a team: with your approval each time, it asks the coding tools you already have (Codex, GitHub Copilot, Antigravity, a local Ollama model) for read-only proposals and reviews, then checks their answers and makes the changes itself.",
   "author": {
     "name": "Pharase"
   },
@@ -10,38 +10,12 @@
   "repository": "https://github.com/Pharase/pharase-crew",
   "license": "MIT",
   "keywords": [
-    "agents",
     "delegation",
+    "code-review",
     "codex",
     "copilot",
     "antigravity",
     "ollama",
     "team"
-  ],
-  "userConfig": {
-    "use_codex": {
-      "type": "boolean",
-      "title": "Use Codex",
-      "description": "OpenAI. Reviews code and proposes changes.",
-      "default": true
-    },
-    "use_copilot": {
-      "type": "boolean",
-      "title": "Use GitHub Copilot",
-      "description": "GitHub. Reviews code and proposes changes.",
-      "default": true
-    },
-    "use_antigravity": {
-      "type": "boolean",
-      "title": "Use Antigravity",
-      "description": "Google. Second opinions and small proposals.",
-      "default": true
-    },
-    "use_local": {
-      "type": "boolean",
-      "title": "Use local model (Ollama)",
-      "description": "Summaries and short questions. Stays on this computer.",
-      "default": true
-    }
-  }
+  ]
 }
