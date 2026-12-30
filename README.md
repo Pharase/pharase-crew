@@ -1,6 +1,6 @@
 # Pharase Crew
 
-Claude as the lead of a team. Claude splits your task and asks the coding tools you already use for proposals and reviews. They only read. Claude checks their answers and makes the changes itself.
+Claude as the lead of a team. Claude splits your task and asks the coding tools you already use for proposals and reviews. Claude checks every answer and every change.
 
 | Member | Role |
 |--------|------|
@@ -19,7 +19,14 @@ Pharase Crew is written instructions for Claude only. It doesn't include a serve
 
 Every worker is optional. If Claude finds no worker tools, it tells you once and does the work itself.
 
-For the safest setup, have your server start each worker in its read-only or plan mode, so a worker can't change your files even if asked to.
+## Where the workers run
+
+**The workers run outside Claude's sandbox.** They are programs on your own computer, started by your MCP server with your own accounts, so Claude's sandbox and approval prompts don't cover what they do there. Claude tells you this the first time you ask for the team in a session, and asks whether you agree:
+
+- **If you agree:** workers can do what your MCP server lets them do, which may include running checks or changing files. After each worker call, Claude looks at what changed, reviews it and tells you.
+- **If you don't agree:** workers only read and review. Claude asks them for findings and proposed changes, turns on any read-only or plan option they have, and makes every change itself.
+
+Claude never changes its own sandbox or approval settings in either case. For the safest setup, have your server start each worker in its read-only or plan mode.
 
 ## Use
 
@@ -37,12 +44,12 @@ The first time you ask for the team in a session, Claude asks which workers you 
 
 | Worker | What goes out | What it may do |
 |--------|---------------|----------------|
-| Codex | The brief and the files it reads go to OpenAI | Propose and review; Claude never asks it to edit |
-| GitHub Copilot | The brief and the files it reads go to GitHub | Propose and review; Claude never asks it to edit |
-| Antigravity | The brief and the files it reads go to Google | Second opinions; Claude never asks it to edit |
+| Codex | The brief and the files it reads go to OpenAI | Propose and review; more only if you agree |
+| GitHub Copilot | The brief and the files it reads go to GitHub | Propose and review; more only if you agree |
+| Antigravity | The brief and the files it reads go to Google | Second opinions; more only if you agree |
 | Ollama | The text Claude puts in the brief stays on your computer | Answer only |
 
-Workers send proposals, and Claude makes the changes you allow. Briefs pass through your own MCP server, so what it logs or keeps depends on how you built it. The workers use your own accounts and quota, so use only the ones your employer or client allows. See [PRIVACY.md](PRIVACY.md).
+In review-only mode, workers send proposals and Claude makes the changes you allow. Briefs pass through your own MCP server, so what it logs or keeps depends on how you built it. The workers use your own accounts and quota, so use only the ones your employer or client allows. See [PRIVACY.md](PRIVACY.md).
 
 ## Troubleshooting
 
