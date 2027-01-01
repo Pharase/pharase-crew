@@ -97,6 +97,10 @@ claude --plugin-dir .
 
 The tests use fake workers. They have not been run on Windows.
 
+## Security
+
+What the plugin runs, what leaves your computer, and the limits of its safeguards are in [SECURITY.md](SECURITY.md). Review a worker's changes before you keep them.
+
 ## Support
 
 Questions, bugs and security concerns: [open an issue](https://github.com/Pharase/pharase-crew/issues). Leave out private code and account details.
